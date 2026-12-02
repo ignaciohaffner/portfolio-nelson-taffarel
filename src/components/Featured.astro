@@ -9,10 +9,16 @@ const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
     <ul class="grid">
       {featured.map((v) => (
         <li data-id={v.id} data-title={v.title}>
-          <a class="facade" href={watch(v.id)} rel="noopener" aria-label={`Reproducir ${v.title}`}>
-            <img src={thumb(v.id)} alt="" loading="lazy" decoding="async" />
-            <span class="play" aria-hidden="true"></span>
-          </a>
+          {v.src ? (
+            <video controls playsinline preload="none" poster={v.src.replace(/\.mp4$/, '.jpg')} aria-label={v.title}>
+              <source src={v.src} type="video/mp4" />
+            </video>
+          ) : (
+            <a class="facade" href={watch(v.id!)} rel="noopener" aria-label={`Reproducir ${v.title}`}>
+              <img src={thumb(v.id!)} alt="" loading="lazy" decoding="async" />
+              <span class="play" aria-hidden="true"></span>
+            </a>
+          )}
           <p class="caption">{v.title}</p>
         </li>
       ))}
@@ -21,7 +27,8 @@ const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 )}
 <style>
   .grid { max-width: 90rem; margin: clamp(1.75rem, 4vw, 3rem) auto 0; display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
-  .facade, li :global(iframe) { position: relative; display: block; aspect-ratio: 16 / 9; width: 100%; border: 0; background: var(--ink-2); }
+  .facade, li :global(iframe), li video { position: relative; display: block; aspect-ratio: 16 / 9; width: 100%; border: 0; background: var(--ink-2); }
+  li video { object-fit: contain; background: #000; }
   .facade img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75); transition: filter 0.5s var(--ease-out); }
   .facade:hover img { filter: brightness(0.95); }
   .play {

@@ -1,7 +1,9 @@
 export interface Featured {
   title: string;
   // ID del video de YouTube: lo que va después de "v=" en youtube.com/watch?v=XXXX (o después de youtu.be/)
-  id: string;
+  id?: string;
+  // Video autoalojado en public/videos (ej. '/videos/video-1.mp4'); lleva póster con el mismo nombre en .jpg
+  src?: string;
 }
 
 // Para agregar un video: sumar una línea. Mientras la lista esté vacía, la sección no se muestra.
@@ -14,4 +16,8 @@ export const featured: Featured[] = [
   { title: 'Ford Maverick · Voz 2', id: 'S3VN-cLar_I' },
   { title: 'Locución Pago Fácil', id: '9a2HgptELSM' },
   { title: 'Danette', id: 'FJJXcuAZkeM' },
+  { title: 'Gualeguaychú', src: '/videos/video-1.mp4' },
+  { title: 'Pearson', src: '/videos/video-2.mp4' },
+  { title: 'Pearson', src: '/videos/video-3.mp4' },
+  { title: 'OSDE', src: '/videos/video-4.mp4' },
 ];
