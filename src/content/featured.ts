@@ -17,6 +17,7 @@ export const featured: Featured[] = [
   { title: 'Locución Pago Fácil', id: '9a2HgptELSM' },
   { title: 'Danette', id: 'FJJXcuAZkeM' },
   { title: 'Gualeguaychú', src: '/videos/video-1.mp4' },
+  { title: 'Gualeguaychú', id: 'BMFZFkOE6wg' },
   { title: 'Pearson', src: '/videos/video-2.mp4' },
   { title: 'Pearson', src: '/videos/video-3.mp4' },
   { title: 'OSDE', src: '/videos/video-4.mp4' },
